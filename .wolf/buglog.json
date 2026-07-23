@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "bugs": [
+    {
+      "id": "bug-001",
+      "timestamp": "2026-07-23T15:42:08.482Z",
+      "error_message": "Missing error handling in unknown",
+      "file": "src/main/ipc/chunks.ts",
+      "root_cause": "Code path had no error handling — exceptions would propagate uncaught",
+      "fix": "Added try/catch block",
+      "tags": [
+        "auto-detected",
+        "error-handling",
+        "ts"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T15:42:08.482Z"
+    },
+    {
+      "id": "bug-002",
+      "timestamp": "2026-07-23T15:49:28.416Z",
+      "error_message": "Incorrect value in code",
+      "file": "package.json",
+      "root_cause": "Had \"type\"",
+      "fix": "Changed to \"scripts\"",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "json"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T15:49:28.416Z"
+    },
+    {
+      "id": "bug-003",
+      "timestamp": "2026-07-23T15:54:32.915Z",
+      "error_message": "Significant refactor of ",
+      "file": "src/renderer/src/components/MapCanvas.tsx",
+      "root_cause": "3 lines replaced/restructured",
+      "fix": "Rewrote 13→18 lines (3 removed)",
+      "tags": [
+        "auto-detected",
+        "refactor",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T15:54:32.915Z"
+    },
+    {
+      "id": "bug-004",
+      "timestamp": "2026-07-23T15:54:42.152Z",
+      "error_message": "Missing guard clause",
+      "file": "src/renderer/src/components/MapCanvas.tsx",
+      "root_cause": "No early return/throw for edge case: !wrap",
+      "fix": "Added guard clause: if (!wrap)",
+      "tags": [
+        "auto-detected",
+        "guard-clause",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T15:54:42.152Z"
+    },
+    {
+      "id": "bug-005",
+      "timestamp": "2026-07-23T18:05:00.000Z",
+      "error_message": "HexPropertiesPanel invisible after clicking a hex; page had a horizontal scrollbar and .editor-shell__map overflowed its flex container (1824px content in a 1384px window)",
+      "file": "src/renderer/src/components/MapCanvas.tsx",
+      "root_cause": "draw() read canvas.clientWidth/clientHeight and wrote that value straight into canvas.width/height (the bitmap-resolution attributes). A <canvas> is a replaced element, so its width/height attributes act as an intrinsic-size floor for flex min-content sizing even when CSS sets flex:1 — this created a feedback loop that inflated the canvas's flex box, pushing the 280px hex-panel sibling off the right edge of the window.",
+      "fix": "Wrapped the canvas in a plain div (.map-canvas-wrap, flex:1/min-width:0/min-height:0/position:relative) and made the canvas position:absolute;inset:0 with CSS width/height:100%. Size is now read from the wrapper's clientWidth/clientHeight via a ResizeObserver instead of from the canvas itself, so the bitmap attribute can never feed back into layout. Also added min-width:0 to .editor-shell__map for the same class of bug one level up.",
+      "tags": [
+        "canvas",
+        "flexbox",
+        "layout",
+        "electron",
+        "react"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T18:05:00.000Z"
+    }
+  ]
+}

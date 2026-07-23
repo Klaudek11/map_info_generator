@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "created_at": "2026-07-23T15:09:00.545Z",
+  "lifetime": {
+    "total_tokens_estimated": 22145,
+    "total_reads": 19,
+    "total_writes": 51,
+    "total_sessions": 2,
+    "anatomy_hits": 2,
+    "anatomy_misses": 17,
+    "repeated_reads_blocked": 3,
+    "estimated_savings_vs_bare_cli": 3888
+  },
+  "sessions": [
+    {
+      "id": "session-2026-07-23-1712",
+      "started": "2026-07-23T15:12:36.889Z",
+      "ended": "2026-07-23T15:59:35.558Z",
+      "reads": [
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/node_modules/honeycomb-grid/dist/index.d.ts",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/node_modules/honeycomb-grid/dist/hex/hex.d.ts",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/node_modules/honeycomb-grid/dist/hex/functions/defineHex.d.ts",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/node_modules/honeycomb-grid/dist/hex/types.d.ts",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/node_modules/honeycomb-grid/dist/grid/grid.d.ts",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/node_modules/honeycomb-grid/dist/hex/functions/index.d.ts",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/node_modules/honeycomb-grid/dist/hex/functions/pointToCube.d.ts",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/node_modules/honeycomb-grid/dist/hex/index.d.ts",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/node_modules/honeycomb-grid/dist/hex/functions/round.d.ts",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/node_modules/honeycomb-grid/dist/hex/functions/hexToPoint.d.ts",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/node_modules/honeycomb-grid/dist/hex/functions/offsetToCube.d.ts",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/node_modules/honeycomb-grid/dist/hex/functions/createHexOrigin.d.ts",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "C:/Users/klaud/AppData/Local/Temp/claude/bundled-skills/2.1.218/726afe5ab71ead5197c3963051360f0a/run/examples/electron.md",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/package.json",
+          "tokens_estimated": 242,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "C:/Users/klaud/AppData/Local/Temp/claude/c--Users-klaud-Desktop-map-info-generator/656d674f-2474-4b7f-a669-add106760011/scratchpad/01-start-screen.png",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "C:/Users/klaud/AppData/Local/Temp/claude/c--Users-klaud-Desktop-map-info-generator/656d674f-2474-4b7f-a669-add106760011/scratchpad/03-data-tables.png",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "C:/Users/klaud/AppData/Local/Temp/claude/c--Users-klaud-Desktop-map-info-generator/656d674f-2474-4b7f-a669-add106760011/scratchpad/04-chunks.png",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "C:/Users/klaud/AppData/Local/Temp/claude/c--Users-klaud-Desktop-map-info-generator/656d674f-2474-4b7f-a669-add106760011/scratchpad/05-hex-assigned.png",
+          "tokens_estimated": 0,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/MapCanvas.tsx",
+          "tokens_estimated": 1744,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "C:/Users/klaud/.claude/plans/zany-wibbling-flamingo.md",
+          "tokens_estimated": 1767,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/package.json",
+          "tokens_estimated": 242,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/electron.vite.config.ts",
+          "tokens_estimated": 120,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/tsconfig.json",
+          "tokens_estimated": 31,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/tsconfig.node.json",
+          "tokens_estimated": 81,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/tsconfig.web.json",
+          "tokens_estimated": 143,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/shared/types.ts",
+          "tokens_estimated": 487,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/shared/schema.ts",
+          "tokens_estimated": 502,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/main/fsUtils.ts",
+          "tokens_estimated": 317,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/main/recentProjects.ts",
+          "tokens_estimated": 266,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/main/ipc/project.ts",
+          "tokens_estimated": 1254,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/main/ipc/chunks.ts",
+          "tokens_estimated": 282,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/main/ipc/chunks.ts",
+          "tokens_estimated": 136,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/main/index.ts",
+          "tokens_estimated": 338,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/main/index.ts",
+          "tokens_estimated": 32,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/main/index.ts",
+          "tokens_estimated": 66,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/preload/index.ts",
+          "tokens_estimated": 450,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/preload/index.d.ts",
+          "tokens_estimated": 27,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/index.html",
+          "tokens_estimated": 104,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/env.d.ts",
+          "tokens_estimated": 11,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/main.tsx",
+          "tokens_estimated": 67,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/state/projectStore.ts",
+          "tokens_estimated": 265,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/state/definitionsStore.ts",
+          "tokens_estimated": 1014,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/state/worldStore.ts",
+          "tokens_estimated": 469,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/state/uiStore.ts",
+          "tokens_estimated": 194,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/App.tsx",
+          "tokens_estimated": 86,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/StartScreen.tsx",
+          "tokens_estimated": 787,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/Toolbar.tsx",
+          "tokens_estimated": 595,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/lib/hexMath.ts",
+          "tokens_estimated": 310,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/MapCanvas.tsx",
+          "tokens_estimated": 1542,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/MapCanvas.tsx",
+          "tokens_estimated": 85,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/HexPropertiesPanel.tsx",
+          "tokens_estimated": 506,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/DataTables.tsx",
+          "tokens_estimated": 2096,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/ChunkGrid.tsx",
+          "tokens_estimated": 633,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/EditorShell.tsx",
+          "tokens_estimated": 541,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/styles.css",
+          "tokens_estimated": 1014,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/tsconfig.node.json",
+          "tokens_estimated": 28,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/tsconfig.web.json",
+          "tokens_estimated": 23,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/package.json",
+          "tokens_estimated": 10,
+          "action": "edit"
+        },
+        {
+          "file": "C:/Users/klaud/AppData/Local/Temp/claude/c--Users-klaud-Desktop-map-info-generator/656d674f-2474-4b7f-a669-add106760011/scratchpad/electron-smoke.cjs",
+          "tokens_estimated": 355,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/electron-e2e.cjs",
+          "tokens_estimated": 1938,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/electron-e2e.cjs",
+          "tokens_estimated": 282,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/MapCanvas.tsx",
+          "tokens_estimated": 63,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/MapCanvas.tsx",
+          "tokens_estimated": 213,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/MapCanvas.tsx",
+          "tokens_estimated": 76,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/MapCanvas.tsx",
+          "tokens_estimated": 89,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/styles.css",
+          "tokens_estimated": 84,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/src/renderer/src/components/MapCanvas.tsx",
+          "tokens_estimated": 83,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/electron-e2e.cjs",
+          "tokens_estimated": 33,
+          "action": "edit"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/.gitignore",
+          "tokens_estimated": 9,
+          "action": "create"
+        },
+        {
+          "file": "c:/Users/klaud/Desktop/map_info_generator/.gitignore",
+          "tokens_estimated": 13,
+          "action": "edit"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 1986,
+        "output_tokens_estimated": 20159,
+        "reads_count": 19,
+        "writes_count": 51,
+        "repeated_reads_blocked": 3,
+        "anatomy_lookups": 2
+      }
+    }
+  ],
+  "daemon_usage": [],
+  "waste_flags": [],
+  "optimization_report": {
+    "last_generated": null,
+    "patterns": []
+  }
+}
