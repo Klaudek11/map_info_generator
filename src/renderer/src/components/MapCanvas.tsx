@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useProjectStore } from '../state/projectStore'
 import { useWorldStore } from '../state/worldStore'
 import { useUiStore } from '../state/uiStore'
-import { hexCenter, hexCorners, makeHexClass, pointToHexCoord } from '../lib/hexMath'
+import { hexCorners, hexColRow, makeHexClass, pointToHexCoord } from '../lib/hexMath'
+import { computeGridDims, computeHexGridDims } from '../lib/gridDims'
 import { offsetToCube } from 'honeycomb-grid'
 
 export default function MapCanvas(): JSX.Element {
@@ -21,17 +22,27 @@ export default function MapCanvas(): JSX.Element {
 
   const HexClass = useMemo(() => makeHexClass(meta?.hexSize ?? 32), [meta?.hexSize])
 
-  const axialCoords = useMemo(() => {
-    if (!meta) return []
-    const coords: { q: number; r: number }[] = []
-    for (let row = 0; row < meta.gridHeight; row++) {
-      for (let col = 0; col < meta.gridWidth; col++) {
-        const cube = offsetToCube(HexClass.settings, { col, row })
-        coords.push({ q: cube.q, r: cube.r })
-      }
-    }
-    return coords
-  }, [meta, HexClass])
+  const chunkGridDims = useMemo(
+    () => (meta ? computeGridDims(meta, chunks) : { cols: 0, rows: 0 }),
+    [meta, chunks]
+  )
+
+  // Hexes tile the *entire* chunk grid's pixel area (not one hex per chunk
+  // cell), so this can be tens of thousands of cells for a large map —
+  // draw() below only ever iterates the on-screen subset.
+  const hexGridDims = useMemo(
+    () =>
+      meta
+        ? computeHexGridDims(meta, chunkGridDims, HexClass)
+        : { cols: 0, rows: 0, colSpacing: 1, rowSpacing: 1 },
+    [meta, chunkGridDims, HexClass]
+  )
+
+  const hexByKey = useMemo(() => {
+    const map = new Map<string, (typeof hexes)[number]>()
+    for (const h of hexes) map.set(`${h.q},${h.r}`, h)
+    return map
+  }, [hexes])
 
   // Load chunk images into the cache whenever the chunk list changes.
   useEffect(() => {
@@ -81,24 +92,54 @@ export default function MapCanvas(): JSX.Element {
       const img = imageCache.current.get(`${chunk.cx}_${chunk.cy}`)
       if (!img || !img.complete) continue
       ctx.drawImage(img, chunk.cx * meta.chunkSizePx, chunk.cy * meta.chunkSizePx, meta.chunkSizePx, meta.chunkSizePx)
+
+      if (chunk.color) {
+        const inset = 3 / camera.zoom
+        ctx.strokeStyle = chunk.color
+        ctx.lineWidth = 6 / camera.zoom
+        ctx.strokeRect(
+          chunk.cx * meta.chunkSizePx + inset,
+          chunk.cy * meta.chunkSizePx + inset,
+          meta.chunkSizePx - inset * 2,
+          meta.chunkSizePx - inset * 2
+        )
+      }
     }
 
-    // hex overlay
-    for (const coord of axialCoords) {
-      const corners = hexCorners(HexClass, coord)
-      const hexData = hexes.find((h) => h.q === coord.q && h.r === coord.r)
-      const isSelected = selectedHex && selectedHex.q === coord.q && selectedHex.r === coord.r
+    // hex overlay — only the hexes visible in the current viewport, since the
+    // full grid can be tens of thousands of cells for a large map.
+    const { colSpacing, rowSpacing } = hexGridDims
+    const viewLeft = -camera.x / camera.zoom
+    const viewTop = -camera.y / camera.zoom
+    const viewRight = (width - camera.x) / camera.zoom
+    const viewBottom = (height - camera.y) / camera.zoom
+    const colMin = Math.max(0, Math.floor(viewLeft / colSpacing) - 2)
+    const colMax = Math.min(hexGridDims.cols - 1, Math.ceil(viewRight / colSpacing) + 2)
+    const rowMin = Math.max(0, Math.floor(viewTop / rowSpacing) - 2)
+    const rowMax = Math.min(hexGridDims.rows - 1, Math.ceil(viewBottom / rowSpacing) + 2)
 
-      ctx.beginPath()
-      corners.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)))
-      ctx.closePath()
+    for (let row = rowMin; row <= rowMax; row++) {
+      for (let col = colMin; col <= colMax; col++) {
+        const cube = offsetToCube(HexClass.settings, { col, row })
+        const coord = { q: cube.q, r: cube.r }
+        const corners = hexCorners(HexClass, coord)
+        const hexData = hexByKey.get(`${coord.q},${coord.r}`)
+        const isSelected = selectedHex && selectedHex.q === coord.q && selectedHex.r === coord.r
 
-      ctx.fillStyle = hexData && Object.keys(hexData.refs).length > 0 ? 'rgba(80,160,255,0.12)' : 'rgba(255,255,255,0.02)'
-      ctx.fill()
+        ctx.beginPath()
+        corners.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)))
+        ctx.closePath()
 
-      ctx.strokeStyle = isSelected ? '#ffd23f' : 'rgba(255,255,255,0.25)'
-      ctx.lineWidth = isSelected ? 3 / camera.zoom : 1 / camera.zoom
-      ctx.stroke()
+        ctx.fillStyle =
+          hexData && Object.values(hexData.refs).some((v) => v != null)
+            ? 'rgba(80,160,255,0.12)'
+            : 'rgba(255,255,255,0.02)'
+        ctx.fill()
+
+        ctx.strokeStyle = isSelected ? '#ffd23f' : 'rgba(255,255,255,0.25)'
+        ctx.lineWidth = isSelected ? 3 / camera.zoom : 1 / camera.zoom
+        ctx.stroke()
+      }
     }
 
     ctx.restore()
@@ -149,7 +190,8 @@ export default function MapCanvas(): JSX.Element {
     const py = e.clientY - rect.top
     const worldPoint = { x: (px - camera.x) / camera.zoom, y: (py - camera.y) / camera.zoom }
     const coord = pointToHexCoord(HexClass, worldPoint)
-    const onGrid = axialCoords.some((c) => c.q === coord.q && c.r === coord.r)
+    const { col, row } = hexColRow(HexClass, coord)
+    const onGrid = col >= 0 && col < hexGridDims.cols && row >= 0 && row < hexGridDims.rows
     if (onGrid) selectHex(coord)
     else selectHex(null)
   }

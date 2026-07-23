@@ -82,6 +82,232 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-07-23T18:05:00.000Z"
+    },
+    {
+      "id": "bug-006",
+      "timestamp": "2026-07-23T18:47:00.000Z",
+      "error_message": "TypeError: Cannot read properties of undefined (reading 'isPackaged') at out/main/index.js, thrown right after electron-vite prints 'start electron app...'",
+      "file": "src/main/index.ts",
+      "root_cause": "The shell env (inherited from the Claude Code / VS Code host process) has ELECTRON_RUN_AS_NODE=1 set. When electron-vite spawns node_modules/electron/dist/electron.exe with that var present, Electron runs as a plain Node process instead of initializing its app/browser APIs, so require('electron') resolves to just the binary path string — electron.app is undefined and any access off it throws.",
+      "fix": "Launch dev with ELECTRON_RUN_AS_NODE unset for that process only, e.g. `env -u ELECTRON_RUN_AS_NODE npm run dev` (bash) or `Remove-Item Env:ELECTRON_RUN_AS_NODE` before `npm run dev` in PowerShell. Do not unset it globally/permanently — only for the electron-vite dev/start command.",
+      "tags": [
+        "electron",
+        "electron-vite",
+        "env-var",
+        "ELECTRON_RUN_AS_NODE",
+        "dev-server"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T18:47:00.000Z"
+    },
+    {
+      "id": "bug-007",
+      "timestamp": "2026-07-23T17:08:22.961Z",
+      "error_message": "Significant refactor of ",
+      "file": "src/main/ipc/chunks.ts",
+      "root_cause": "5 lines replaced/restructured",
+      "fix": "Rewrote 36→75 lines (5 removed)",
+      "tags": [
+        "auto-detected",
+        "refactor",
+        "ts"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T17:08:22.961Z"
+    },
+    {
+      "id": "bug-008",
+      "timestamp": "2026-07-23T17:08:32.531Z",
+      "error_message": "Missing import: , projectDir, cx, cy),\n    remove: (projectDir: string, relFile: string): Promise<{ ok: true }> =>\n      ipcRenderer.invoke(",
+      "file": "src/preload/index.ts",
+      "root_cause": "Module(s) not imported: , projectDir, cx, cy),\n    remove: (projectDir: string, relFile: string): Promise<{ ok: true }> =>\n      ipcRenderer.invoke(",
+      "fix": "Added import(s) for , projectDir, cx, cy),\n    remove: (projectDir: string, relFile: string): Promise<{ ok: true }> =>\n      ipcRenderer.invoke(",
+      "tags": [
+        "auto-detected",
+        "missing-import",
+        "ts"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T17:08:32.531Z"
+    },
+    {
+      "id": "bug-009",
+      "timestamp": "2026-07-23T17:08:50.253Z",
+      "error_message": "Null/undefined access in ",
+      "file": "src/renderer/src/state/worldStore.ts",
+      "root_cause": "Property access on potentially null/undefined value",
+      "fix": "Added null safety (optional chaining or null check)",
+      "tags": [
+        "auto-detected",
+        "null-safety",
+        "ts"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T17:08:50.253Z"
+    },
+    {
+      "id": "bug-010",
+      "timestamp": "2026-07-23T17:10:01.827Z",
+      "error_message": "Incorrect value in code",
+      "file": "src/renderer/src/components/MapCanvas.tsx",
+      "root_cause": "Had 'honeycomb-grid'",
+      "fix": "Changed to '../lib/gridDims'",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T17:10:01.827Z"
+    },
+    {
+      "id": "bug-011",
+      "timestamp": "2026-07-23T17:10:13.592Z",
+      "error_message": "Significant refactor of ",
+      "file": "src/renderer/src/components/MapCanvas.tsx",
+      "root_cause": "3 lines replaced/restructured",
+      "fix": "Rewrote 11→16 lines (3 removed)",
+      "tags": [
+        "auto-detected",
+        "refactor",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T17:10:13.592Z"
+    },
+    {
+      "id": "bug-012",
+      "timestamp": "2026-07-23T17:10:32.387Z",
+      "error_message": "CSS fix: width, height",
+      "file": "src/renderer/src/styles.css",
+      "root_cause": "width: 100% → 18px; height: 100% → 18px",
+      "fix": "Changed width: 100% → 18px; height: 100% → 18px",
+      "tags": [
+        "auto-detected",
+        "style-fix",
+        "css"
+      ],
+      "related_bugs": [],
+      "occurrences": 2,
+      "last_seen": "2026-07-23T17:10:39.738Z"
+    },
+    {
+      "id": "bug-013",
+      "timestamp": "2026-07-23T17:41:15.949Z",
+      "error_message": "Wrong return value",
+      "file": "src/renderer/src/lib/hexMath.ts",
+      "root_cause": "Was returning: { q: cube.q, r: cube.r }",
+      "fix": "Now returns: { col: hex.col, row: hex.row }",
+      "tags": [
+        "auto-detected",
+        "return-value",
+        "ts"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T17:41:15.949Z"
+    },
+    {
+      "id": "bug-014",
+      "timestamp": "2026-07-23T17:41:29.332Z",
+      "error_message": "Significant refactor of ",
+      "file": "src/renderer/src/lib/gridDims.ts",
+      "root_cause": "4 lines replaced/restructured",
+      "fix": "Rewrote 19→41 lines (4 removed)",
+      "tags": [
+        "auto-detected",
+        "refactor",
+        "ts"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T17:41:29.332Z"
+    },
+    {
+      "id": "bug-015",
+      "timestamp": "2026-07-23T17:41:57.417Z",
+      "error_message": "CSS fix: cols",
+      "file": "src/renderer/src/components/MapCanvas.tsx",
+      "root_cause": "cols: 0, rows: 0 → 0, rows: 0, colSpacing: 1, rowSpacing: 1",
+      "fix": "Changed cols: 0, rows: 0 → 0, rows: 0, colSpacing: 1, rowSpacing: 1",
+      "tags": [
+        "auto-detected",
+        "style-fix",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T17:41:57.417Z"
+    },
+    {
+      "id": "bug-016",
+      "timestamp": "2026-07-23T17:42:11.184Z",
+      "error_message": "Null/undefined access in ",
+      "file": "src/renderer/src/components/MapCanvas.tsx",
+      "root_cause": "Property access on potentially null/undefined value",
+      "fix": "Added null safety (optional chaining or null check)",
+      "tags": [
+        "auto-detected",
+        "null-safety",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T17:42:11.184Z"
+    },
+    {
+      "id": "bug-017",
+      "timestamp": "2026-07-23T17:42:21.293Z",
+      "error_message": "Wrong operator: === should be >=",
+      "file": "src/renderer/src/components/MapCanvas.tsx",
+      "root_cause": "Used \"===\" instead of \">=\"",
+      "fix": "Changed operator === → >=",
+      "tags": [
+        "auto-detected",
+        "operator-fix",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T17:42:21.293Z"
+    },
+    {
+      "id": "bug-018",
+      "timestamp": "2026-07-23T17:42:58.743Z",
+      "error_message": "Significant refactor of ",
+      "file": "src/renderer/src/components/ChunkGrid.tsx",
+      "root_cause": "5 lines replaced/restructured",
+      "fix": "Rewrote 14→28 lines (5 removed)",
+      "tags": [
+        "auto-detected",
+        "refactor",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T17:42:58.743Z"
+    },
+    {
+      "id": "bug-019",
+      "timestamp": "2026-07-23T17:44:16.135Z",
+      "error_message": "Wrong condition in logic",
+      "file": "src/renderer/src/components/ChunkGrid.tsx",
+      "root_cause": "Condition was: if (!path)",
+      "fix": "Changed to: if (!path || !meta)",
+      "tags": [
+        "auto-detected",
+        "logic-fix",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-07-23T17:44:16.135Z"
     }
   ]
 }

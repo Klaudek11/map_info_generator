@@ -33,3 +33,27 @@ export function hexCorners(HexClass: HexClass, coord: AxialCoord): PixelPoint[] 
   const hex = new HexClass(coord) as Hex
   return hex.corners
 }
+
+/** Offset column/row of a hex at the given axial coordinate (inverse of the col/row -> axial conversion). */
+export function hexColRow(HexClass: HexClass, coord: AxialCoord): { col: number; row: number } {
+  const hex = new HexClass(coord) as Hex
+  return { col: hex.col, row: hex.row }
+}
+
+/** Pixel distance between adjacent hex columns/rows, for tiling a full-size grid and for viewport culling. */
+export function hexSpacing(HexClass: HexClass): { colSpacing: number; rowSpacing: number } {
+  const hex = new HexClass({ q: 0, r: 0 }) as Hex
+  return { colSpacing: hex.width, rowSpacing: hex.height * 0.75 }
+}
+
+/** Filters axial-coordinate items to those whose pixel center falls inside a world-pixel rectangle. */
+export function hexesInPixelRect<T extends AxialCoord>(
+  HexClass: HexClass,
+  items: T[],
+  rect: { left: number; top: number; right: number; bottom: number }
+): T[] {
+  return items.filter((item) => {
+    const c = hexCenter(HexClass, item)
+    return c.x >= rect.left && c.x < rect.right && c.y >= rect.top && c.y < rect.bottom
+  })
+}

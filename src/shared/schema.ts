@@ -30,7 +30,8 @@ export const definitionsSchema = z.object({
 export const chunkPlacementSchema = z.object({
   cx: z.number().int(),
   cy: z.number().int(),
-  file: z.string()
+  file: z.string(),
+  color: z.string().nullable().optional()
 })
 
 export const hexDataSchema = z.object({

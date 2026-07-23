@@ -31,6 +31,7 @@ export interface ChunkPlacement {
   cx: number
   cy: number
   file: string // relative path within project, e.g. "chunks/0_0.png"
+  color?: string | null // palette tag color, e.g. "#e05252"
 }
 
 export interface HexData {

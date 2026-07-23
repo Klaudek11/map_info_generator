@@ -35,8 +35,10 @@ const api = {
       projectDir: string,
       cx: number,
       cy: number
-    ): Promise<{ file: string } | null> =>
+    ): Promise<{ files: Array<{ cx: number; cy: number; file: string }> } | null> =>
       ipcRenderer.invoke('chunks:import', projectDir, cx, cy),
+    remove: (projectDir: string, relFile: string): Promise<{ ok: true }> =>
+      ipcRenderer.invoke('chunks:remove', projectDir, relFile),
     readAsDataUrl: (projectDir: string, relFile: string): Promise<string | null> =>
       ipcRenderer.invoke('chunks:readAsDataUrl', projectDir, relFile)
   }
